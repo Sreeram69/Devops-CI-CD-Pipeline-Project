@@ -1,0 +1,54 @@
+pipeline {
+    agent any
+
+    tools {
+        maven 'Maven'
+        jdk 'JDK11'
+    }
+
+    environment {
+        APP_NAME  = "devops-cicd-app"
+        IMAGE_NAME = "devops-cicd-app"
+        K8S_DIR = "kubernetes"
+    }
+
+    stages {
+
+        stage('Checkout Source Code') {
+            steps {
+                echo "Checking out source code from GitHub..."
+                checkout scm
+            }
+        }
+
+        stage('Build Java Application') {
+            steps {
+                echo "Building application using Maven..."
+                sh 'mvn clean package'
+            }
+        }
+
+        stage('Build Docker Image') {
+            steps {
+                echo "Building Docker image..."
+                sh 'docker build -t $IMAGE_NAME:latest .'
+            }
+        }
+
+        stage('Deploy to Kubernetes') {
+            steps {
+                echo "Deploying application to Kubernetes..."
+                sh 'kubectl apply -f $K8S_DIR/'
+            }
+        }
+    }
+
+    post {
+        success {
+            echo "CI/CD Pipeline completed successfully!"
+        }
+        failure {
+            echo "CI/CD Pipeline failed. Please check logs."
+        }
+    }
+}
