@@ -1,164 +1,178 @@
-# DevOps CI/CD Pipeline Project
+# DevOps Intern Project – Cloud-Native CI/CD Pipeline on AWS
 
 ## 📌 Project Overview
 
-This project demonstrates a **complete end-to-end CI/CD pipeline** for a Java application using modern **DevOps tools and practices**.  
-It covers **continuous integration, containerization, infrastructure automation, and Kubernetes orchestration** on **Microsoft Azure**.
+This project demonstrates a real-world DevOps implementation on AWS, focusing on:
 
-The project is divided into **two major sections**:
+- AWS Cloud Infrastructure
+- CI/CD Automation using Jenkins
+- Docker Containerization
+- Kubernetes Orchestration
+- Monitoring & Debugging
+- Linux Server Management
+- Infrastructure as Code (Terraform)
+- Automation using Bash scripting
 
-1. **CI/CD Pipeline using Git, Jenkins, Maven, Docker, Tomcat, and Ansible**
-2. **CI/CD Pipeline with Kubernetes using Azure AKS, Jenkins, Terraform, and Ansible**
+The objective was to simulate a startup-style DevOps workflow where application deployments are fully automated, monitored, scalable, and reproducible.
 
 ---
 
 ## 🏗️ Project Architecture
 
-The CI/CD pipeline is deployed across multiple Azure virtual machines and services:
+The application is deployed using the following AWS-based infrastructure:
 
-- **VM 1 – Jenkins Server**
-  - CI/CD orchestration
-  - Configured using Terraform
+- **EC2 (Ubuntu Linux Server)**
+  - Hosts Jenkins
+  - Builds Docker images
+  - Manages Kubernetes deployments
 
-- **VM 2 – Docker Host**
-  - Builds and runs Docker containers
-  - Hosts the Tomcat application container
+- **Amazon S3**
+  - Terraform remote backend state storage
 
-- **VM 3 – Ansible Host**
-  - Configuration management
-  - Automated deployments
+- **IAM**
+  - Role-based access with least-privilege policies
 
-- **Azure Kubernetes Service (AKS)**
+- **Kubernetes Cluster**
   - Container orchestration
   - Rolling updates and scalability
 
----
-
-## 🖼️ Project Screenshots
-
-### 🛠️ CI/CD Setup
-![Setup](Images/Setup.png)
-
-### 💻 Application Output
-![HTML](Images/HTML.png)
-
-### ⚙️ XML Configuration
-![XML](Images/XML.png)
+- **Monitoring Stack**
+  - Prometheus
+  - Grafana dashboards with alerting
 
 ---
 
-## 🔹 Section 1: CI/CD Pipeline Using Git, Jenkins, Maven, Docker, and Ansible
-
-### 🔁 Pipeline Workflow
+## 🔁 End-to-End CI/CD Workflow
 
 1. Developer pushes code to GitHub
-2. Jenkins automatically triggers the pipeline
-3. Maven builds the Java application
-4. Docker builds the Tomcat image
-5. Jenkins deploys the container
-6. Ansible automates deployments
+2. Jenkins pipeline automatically triggers via webhook
+3. Application is built and tested
+4. Docker image is created
+5. Image is pushed to container registry
+6. Kubernetes deployment is updated
+7. Rolling update ensures zero downtime
+8. Prometheus collects metrics
+9. Grafana visualizes performance
+10. Alerts trigger on threshold breaches
 
 ---
 
-### 🧩 Jenkins Configuration
+## ⚙️ Infrastructure as Code (Terraform)
 
-- Jenkins installed on an Azure VM
-- Required tools configured in **Global Tool Configuration**:
-  - JDK 11
-  - Maven
-  - Docker
-  - kubectl
-- Jenkins integrated with GitHub using:
-  - Webhooks or Poll SCM
-- Pipeline implemented using **Declarative Jenkinsfile**
+Terraform provisions:
 
----
+- EC2 instances
+- Security groups
+- IAM roles
+- S3 backend for remote state
 
-### ⚙️ Jenkins Pipeline Stages
-
-1. **Checkout Source Code**
-   - Pulls the latest code from GitHub
-
-2. **Build Java Application**
-   - Maven compiles and packages the application
-
-3. **Build Docker Image**
-   - Creates Docker image with Tomcat and application
-
-4. **Deploy Container**
-   - Runs container on Docker host
-
-5. **Ansible Automation**
-   - Manages deployment and updates across environments
+### Benefits:
+- Reproducible infrastructure
+- Version-controlled cloud resources
+- Easy environment recreation
 
 ---
 
-## 🔹 Section 2: CI/CD Pipeline with Kubernetes Using Azure AKS
+## 🐳 Docker Implementation
 
-### 🌍 Infrastructure Provisioning (Terraform)
-
-Terraform is used to provision:
-- Jenkins Virtual Machine
-- Azure Kubernetes Service (AKS)
-- Networking and resource groups
+- Application containerized using Docker
+- Optimized Dockerfile
+- Versioned images for rollback
+- Ensures consistent deployment across environments
 
 ---
 
-### ☸️ Kubernetes Deployment
+## ☸️ Kubernetes Deployment
 
-- Kubernetes deployment and service YAML files
-- Application deployed as pods inside AKS
-- Exposed using Kubernetes services
-- Supports **rolling updates** for zero downtime
-
----
-
-### 🤖 Jenkins + Kubernetes + Ansible Flow
-
-1. Terraform provisions infrastructure
-2. Jenkins builds Java application
-3. Docker image is created and pushed to registry
-4. Jenkins triggers Ansible playbooks
-5. Ansible deploys application to AKS
-6. Kubernetes manages scaling and availability
+- Deployment and Service YAML configurations
+- Rolling updates enabled
+- Replica scaling supported
+- High availability ensured
+- Exposed via LoadBalancer/NodePort
 
 ---
 
-## 🚀 Project Features
+## 📊 Monitoring & Debugging
 
-- ✔️ End-to-end CI/CD automation
-- ✔️ Pipeline as Code (Jenkinsfile)
-- ✔️ Infrastructure as Code (Terraform)
-- ✔️ Configuration Management (Ansible)
-- ✔️ Docker containerization
-- ✔️ Kubernetes orchestration (AKS)
-- ✔️ Rolling updates without downtime
-- ✔️ Scalable and cloud-native architecture
+Integrated monitoring using:
 
----
+### Prometheus
+- Collects container and node metrics
+- Monitors CPU, memory, and pod health
 
-## 🧰 Technologies Used
+### Grafana
+- Real-time dashboards
+- Alert configuration for:
+  - High CPU usage
+  - Pod crashes
+  - Resource exhaustion
 
-- **Version Control:** Git, GitHub
-- **CI/CD:** Jenkins, Maven
-- **Containerization:** Docker, Docker Hub
-- **Orchestration:** Kubernetes (Azure AKS)
-- **Configuration Management:** Ansible
-- **Infrastructure as Code:** Terraform
-- **Web Server:** Apache Tomcat
-- **Cloud Platform:** Microsoft Azure
+### Troubleshooting Tools Used
+- `kubectl logs`
+- `kubectl describe`
+- `systemctl`
+- `journalctl`
 
 ---
 
-## 🔮 Future Enhancements
+## 🖥️ Linux & Automation
 
-- Add monitoring using **Prometheus and Grafana**
+- Jenkins configured on Ubuntu Linux
+- Bash scripts written to:
+  - Automate Docker cleanup
+  - Verify deployments
+  - Monitor logs
+  - Restart failed services
+- Manual tasks reduced through scripting automation
+
+---
+
+## 🚀 DevOps Practices Demonstrated
+
+- CI/CD Pipeline as Code (Jenkinsfile)
+- Infrastructure as Code (Terraform)
+- Containerized Application Deployment
+- Kubernetes Orchestration
+- Monitoring & Alerting
+- Rolling Updates with Zero Downtime
+- Linux Server Administration
+- Automation of repetitive tasks
+- Debugging production-like issues
+
+---
+
+## 🧰 Tech Stack
+
+- AWS (EC2, S3, IAM)
+- Docker
+- Kubernetes
+- Jenkins
+- Terraform
+- Git & GitHub
+- Linux (Ubuntu)
+- Bash Scripting
+- Prometheus
+- Grafana
+
+---
+
+## 📈 Learning Outcomes
+
+- Built real CI/CD pipelines beyond tutorials
+- Gained hands-on AWS cloud experience
+- Practiced container lifecycle management
+- Improved debugging and monitoring skills
+- Automated infrastructure and deployment workflows
+
+---
+
+## 🔮 Future Improvements
+
+- Deploy using AWS EKS
+- Add Helm charts
 - Implement centralized logging (ELK Stack)
-- Introduce **Helm charts** for Kubernetes
-- Multi-cloud support (AWS & GCP)
-- Add security scanning and DevSecOps practices
-
----
+- Integrate security scanning (Trivy)
+- Full cluster automation
 
 ## ✅ Conclusion
 
